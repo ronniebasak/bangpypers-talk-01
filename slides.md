@@ -57,19 +57,27 @@ I've built 200+ API services in Express/Koa/Fastify at Signzy. Plenty of Express
 </v-click>
 
 ---
-layout: image-right
-image: https://neuropeek.com/images/team/Sohan.jpeg
+layout: two-cols
 ---
 
 # Who I Am
 
-**Sohan Basak**
+<div class="flex items-center gap-3 mb-4">
+  <img src="https://neuropeek.com/images/team/Sohan.jpeg" class="w-20 h-20 rounded-full object-cover" />
+  <strong>Sohan Basak</strong>
+</div>
 
 - Amazon (Alexa), Eder Labs (confidential ML infra)
 - Now building **Neuropeek** with Dr. Srikanth Ramaswamy and Sharat Satyanarayana
 
 <div class="mt-4 text-sm text-gray-400">
 linkedin.com/in/sohanbasak · x.com/HiSohan
+</div>
+
+::right::
+
+<div class="flex items-center justify-center h-full">
+  <img src="/neuroglance-screenshot.png" class="rounded shadow-lg" />
 </div>
 
 ---
@@ -1554,7 +1562,7 @@ layout: two-cols
 Everything from this talk is open source.
 
 ```bash
-git clone github.com/sohanbasak/fastapi-boilerplate
+git clone github.com/ronniebasak/fastapi-boilerplate
 cp .env.example .env
 docker compose up
 ```

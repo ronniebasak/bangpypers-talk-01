@@ -26,7 +26,7 @@ Sohan Basak · BangPypers · March 2026
 
 ---
 
-# The FastAPI Perception Problem
+# FastAPI Has a Perception Problem
 
 <v-clicks>
 
@@ -41,7 +41,7 @@ Full-stack apps? Those get built in Express, Next.js, Rails.
 <v-click>
 
 <div class="mt-8 text-2xl text-orange-400">
-Let's change that.
+I think it can do more.
 </div>
 
 </v-click>
@@ -50,7 +50,7 @@ Let's change that.
 
 <div class="mt-4 text-gray-400">
 
-I've built 200+ API services in Express/Koa/Fastify at Signzy. Plenty of Express at Amazon too (alongside FastAPI). The experience helped me see what FastAPI gets right — and why it deserves more than just the ML corner.
+I've built 200+ API services in Express/Koa/Fastify at Signzy. Plenty of Express at Amazon too (alongside FastAPI). The experience helped me see what FastAPI gets right. It deserves more than the ML corner.
 
 </div>
 
@@ -145,7 +145,7 @@ FastAPI is fast as in **developer speed**.
 <v-click>
 
 <div class="mt-8 text-2xl">
-Shoutout to <strong>@tiangolo</strong> for getting the naming right.
+Kudos to <strong>@tiangolo</strong> for getting the naming right.
 </div>
 
 </v-click>
@@ -179,9 +179,9 @@ You're already shipping APIs
 
 This talk isn't about the hand-coding era.
 
-Whether you're **vibe coding** — tab-tab-tab, ship it, YOLO —
+Whether you're **prompting an agent** and shipping whatever it gives you,
 
-Or coding manually with your head held high and dignity intact...
+Or writing every line yourself...
 
 </v-clicks>
 
@@ -200,24 +200,24 @@ Actually, they apply **more** to AI-augmented workflows. The AI reads your codeb
 <v-click>
 
 <div class="mt-4 text-sm text-gray-500">
-(Though between us, vibe coding is a cheap thrill. You'll be back to reading the code eventually.)
+(Though between us, you'll be reading that agent-generated code eventually.)
 </div>
 
 </v-click>
 
 ---
 
-# The Actual Point of This Talk
+# So What's This Talk Actually About?
 
 <v-clicks>
 
 **Your codebase is now a prompt.**
 
-Claude, Cursor, Copilot — they read your code to write more code.
+Claude, Cursor, Copilot: they read your code to write more code.
 
 Smaller, denser, cleaner code = fewer tokens = better AI output.
 
-Good architecture isn't just for humans anymore.
+Your AI tools read this code too.
 
 </v-clicks>
 
@@ -244,7 +244,7 @@ layout: section
 layout: two-cols
 ---
 
-# The Node Confession
+# My Node Confession
 
 I came from Express. I genuinely loved it.
 
@@ -290,8 +290,36 @@ Add a field to one, forget the others.
 </v-click>
 
 ---
+layout: center
+---
 
-# The 70/30 Problem
+# "But Claude writes the boilerplate for me now"
+
+<v-click>
+
+<div class="text-2xl mt-4">
+"But Claude <span class="line-through text-gray-500">writes</span> <span class="text-red-400">hallucinates</span> the boilerplate for me now"
+</div>
+
+</v-click>
+
+<v-clicks>
+
+Yes. And it will **try to maintain** schema in three places.
+
+Until about 10,000 lines of code.
+
+(In the AI era, that's not a lot.)
+
+Then it starts guessing which schema is the source of truth.
+
+**Bad structure plus AI just means bad code, faster.**
+
+</v-clicks>
+
+---
+
+# 70% Ceremony, 30% Logic
 
 ```javascript {all|2-3|5-6|8-9|11-17|all}
 app.post('/users', async (req, res) => {
@@ -326,7 +354,7 @@ app.post('/users', async (req, res) => {
 
 ---
 
-# The Config Time Bomb
+# Config That Blows Up at 2am
 
 ```javascript
 const PORT = process.env.PORT || 3000;        // string or number? who knows
@@ -351,34 +379,6 @@ You're on call.
 </v-clicks>
 
 ---
-layout: center
----
-
-# "But Claude writes the boilerplate for me now"
-
-<v-click>
-
-<div class="text-2xl mt-4">
-"But Claude <span class="line-through text-gray-500">writes</span> <span class="text-red-400">hallucinates</span> the boilerplate for me now"
-</div>
-
-</v-click>
-
-<v-clicks>
-
-Yes. And it will **try to maintain** schema in three places.
-
-Until about 10,000 lines of code.
-
-(In the AI era, that's not a lot.)
-
-Then it starts guessing which schema is the source of truth.
-
-**AI amplifies architecture quality. It doesn't replace it.**
-
-</v-clicks>
-
----
 layout: section
 ---
 
@@ -390,8 +390,7 @@ layout: center
 class: text-center
 ---
 
-# The FastAPI Pitch
-### (in one slide)
+# FastAPI in One Slide
 
 <div class="grid grid-cols-3 gap-8 mt-8">
 
@@ -445,7 +444,7 @@ Pydantic for API. SQLAlchemy for DB. One mental model.
 
 ---
 
-# Shoutout: Pydantic
+# Pydantic is Incredible
 
 ```python
 from pydantic import BaseModel, Field
@@ -466,14 +465,14 @@ You don't appreciate it until you've benchmarked the alternatives.
 <v-click>
 
 <div class="mt-8 p-4 bg-gray-800 rounded">
-<strong>@samuelcolvin</strong> and team — thank you for writing all that Rust so we don't have to.
+<strong>@samuelcolvin</strong> and team, thank you for writing all that Rust so we don't have to.
 </div>
 
 </v-click>
 
 ---
 
-# Shoutout: pydantic-settings
+# pydantic-settings
 
 ```python
 from pydantic_settings import BaseSettings
@@ -510,7 +509,7 @@ settings = Settings()  # Validates on import
 
 ---
 
-# The Whole Route
+# Here's the Whole Route
 
 ```python
 @router.post("/roast", response_model=RoastResponse)
@@ -625,7 +624,7 @@ use_route_names_as_operation_ids(app)
 
 When Claude reads your frontend code calling `client.createRoast()`, it immediately knows to look for `async def create_roast()` in the backend.
 
-No mental mapping. No confusion. Direct correspondence.
+The names match. Frontend calls `createRoast()`, backend has `create_roast()`. That's it.
 
 </div>
 
@@ -715,7 +714,7 @@ def add_routers_from_package(app, package):
 
 **Convention:** Any file in `app/routes/` with a `router = APIRouter()` gets included automatically.
 
-No imports to maintain. No manifest to update. Just add a file.
+You stop maintaining import lists. Drop a file in the folder, it gets picked up.
 
 </div>
 
@@ -939,10 +938,10 @@ async def create_user(
 
 <v-clicks>
 
-- **Celery** — when you need distributed task queues, retries, scheduling
-- **Temporal** — when you need durable execution, workflow orchestration
-- **Redis Queue (RQ)** — when you need persistence across restarts
-- **Dramatiq** — when you need reliability guarantees
+- **Celery**: distributed task queues, retries, scheduling
+- **Temporal**: durable execution, workflow orchestration
+- **Redis Queue (RQ)**: persistence across restarts
+- **Dramatiq**: reliability guarantees
 
 </v-clicks>
 
@@ -1094,7 +1093,7 @@ while (true) {
 <v-click>
 
 <div class="mt-4 text-gray-400">
-No socket.io. No reconnection library. Just native browser APIs.
+You don't need socket.io or a reconnection library. Native browser APIs handle this.
 </div>
 
 </v-click>
@@ -1119,9 +1118,9 @@ What I thought of as a "trick" is actually a pretty decent architectural decisio
 
 I believe writing frontend before backend is the right approach (rare W from **@theo**).
 
-But the API isn't an afterthought. **The API is designed in the domain of the API** — resources, operations, contracts. **The frontend is designed in the domain of the user** — flows, interactions, experiences.
+But the API isn't an afterthought. **The API is designed in the domain of the API**: resources, operations, contracts. **The frontend is designed in the domain of the user**: flows, interactions, experiences.
 
-Both matter. They just speak different languages.
+Both matter. Different jobs.
 
 </div>
 
@@ -1162,7 +1161,7 @@ npm run generate
 
 ---
 
-# The Full Chain
+# From Python to TypeScript
 
 ```mermaid {scale: 0.7}
 flowchart LR
@@ -1207,7 +1206,7 @@ flowchart LR
 
 **Old days:** TypeScript errors highlighted in red the places that need updating. Useful.
 
-**Now:** TypeScript errors are a godsend. Run the LLM in a loop until they're all resolved. The compiler is the oracle. The AI is the worker.
+**Now:** Run the LLM in a loop until all the red is gone. The compiler tells the AI what's broken. The AI fixes it.
 
 </div>
 
@@ -1292,7 +1291,7 @@ export const createUser = (
 3. `npm run generate`
 4. TypeScript compiler tells you what broke
 
-No manual type updates. No forgetting to sync. The schema is the contract.
+You never manually sync types again. The schema does that job.
 
 </div>
 
@@ -1303,7 +1302,7 @@ layout: section
 ---
 
 # Part 7
-## The AI Development Angle
+## AI Reads Your Code Too
 
 ---
 
@@ -1345,7 +1344,7 @@ layout: section
 
 ---
 
-# The Config Problem for AI
+# Why AI Chokes on Triple Schemas
 
 <v-click>
 
@@ -1397,16 +1396,6 @@ Across a codebase, that's roughly **25% fewer tokens** (YMMV*)
 
 </v-clicks>
 
-<v-click>
-
-<div class="mt-4 p-4 bg-green-900 rounded">
-
-Smaller, denser code = AI understands more with less.
-
-</div>
-
-</v-click>
-
 ---
 
 # When AI Gets It Wrong
@@ -1447,7 +1436,7 @@ AI reads error → fixes it → next attempt works
 
 <div class="mt-8 p-4 bg-green-900 rounded">
 
-Type hints create a feedback loop. AI fails fast, learns, and converges on correct code faster.
+Type hints give the AI a clear error instead of a vague one. It fixes itself on the next try.
 
 </div>
 
@@ -1462,7 +1451,7 @@ layout: section
 
 ---
 
-# The Full Pattern
+# Everything, One Route
 
 ```python {all|1-3|4-8|9-16}
 @router.get("/roast/stream")
@@ -1530,15 +1519,13 @@ layout: center
 layout: center
 ---
 
-# The Philosophy
+# Why Any of This Matters
 
 <v-clicks>
 
-These patterns exist so you can spend time on what matters.
+Less time wiring plumbing. More time on the actual product.
 
-The product. The users. The thing that's actually hard.
-
-Not wiring. Not ceremony. Not debugging schema drift at 2am.
+Not ceremony. Not debugging schema drift at 2am.
 
 </v-clicks>
 
@@ -1562,7 +1549,7 @@ Be lazy. Just be lazy in the right direction.
 layout: two-cols
 ---
 
-# The Boilerplate
+# Steal This Boilerplate
 
 Everything from this talk is open source.
 
@@ -1614,5 +1601,5 @@ Sohan Basak
 </div>
 
 <div class="mt-8 text-sm text-gray-500">
-Slides made with Slidev · Boilerplate on GitHub
+Slides made with Slidev. Please give @HiSohan a follow
 </div>
